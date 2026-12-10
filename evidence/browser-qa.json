@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-10T16:43:11.908714+00:00",
+  "browser": "Chrome 158.0.8127.108",
+  "desktopViewport": [
+    1280,
+    900
+  ],
+  "mobileViewport": [
+    390,
+    844
+  ],
+  "checks": [
+    "Ambiguous first request asks before any stock tool runs",
+    "Separate desk loan writes stock and a duplicate window is rejected",
+    "Rechecked stale offer, proposed AUD-02 and required a fresh confirmation",
+    "Reload restores the saved plan and confirmed local hold",
+    "Booked January 15–17 instead of January 12–14, then released it",
+    "Opened an earlier hold after switching requests and returned both kinds of loan",
+    "Unsupported item and reversal of dates both have legible outcomes",
+    "Concurrent real tabs: one AUD-01 hold, one AUD-02 counteroffer; retry wrote no duplicate",
+    "Public-format watch page played the local H.264 walkthrough and loaded six English caption cues",
+    "390px mobile viewport: selected camera and confirmed a hold without horizontal overflow"
+  ],
+  "media": {
+    "duration": 61.16,
+    "width": 1280,
+    "height": 840,
+    "played": 0.313311,
+    "cues": 6
+  },
+  "pageErrors": []
+}

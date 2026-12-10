@@ -1,0 +1,539 @@
+{
+  "corpus": {
+    "trainingExamples": 72,
+    "knownWords": 160
+  },
+  "workflows": {
+    "one-shot": {
+      "metExpectedOutcome": 6,
+      "total": 10,
+      "overlappingHolds": 0,
+      "cases": [
+        {
+          "id": "sound-exact",
+          "pass": true,
+          "state": "held",
+          "department": "audio",
+          "firstModelLabel": "audio",
+          "item": "AUD-01",
+          "window": [
+            "2027-01-12",
+            "2027-01-14"
+          ],
+          "clarifications": 0,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "still-exact",
+          "pass": true,
+          "state": "held",
+          "department": "camera",
+          "firstModelLabel": "camera",
+          "item": "CAM-01",
+          "window": [
+            "2027-01-12",
+            "2027-01-14"
+          ],
+          "clarifications": 0,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "screening-later",
+          "pass": false,
+          "state": "unavailable",
+          "department": "projection",
+          "firstModelLabel": "projection",
+          "item": null,
+          "window": null,
+          "clarifications": 0,
+          "confirmations": 0,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window"
+          ]
+        },
+        {
+          "id": "performance-as-photos",
+          "pass": false,
+          "state": "held",
+          "department": "audio",
+          "firstModelLabel": "audio",
+          "item": "AUD-01",
+          "window": [
+            "2027-01-12",
+            "2027-01-14"
+          ],
+          "clarifications": 0,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "performance-as-audio",
+          "pass": true,
+          "state": "held",
+          "department": "audio",
+          "firstModelLabel": "audio",
+          "item": "AUD-01",
+          "window": [
+            "2027-01-12",
+            "2027-01-14"
+          ],
+          "clarifications": 0,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "outside-inventory",
+          "pass": true,
+          "state": "outside",
+          "department": "outside",
+          "firstModelLabel": "outside",
+          "item": null,
+          "window": null,
+          "clarifications": 0,
+          "confirmations": 0,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": []
+        },
+        {
+          "id": "sound-desk-race",
+          "pass": false,
+          "state": "changed",
+          "department": "audio",
+          "firstModelLabel": "audio",
+          "item": null,
+          "window": null,
+          "clarifications": 0,
+          "confirmations": 1,
+          "conflicts": 1,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "camera-desk-race",
+          "pass": false,
+          "state": "changed",
+          "department": "camera",
+          "firstModelLabel": "camera",
+          "item": null,
+          "window": null,
+          "clarifications": 0,
+          "confirmations": 1,
+          "conflicts": 1,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "sound-no-window",
+          "pass": true,
+          "state": "unavailable",
+          "department": "audio",
+          "firstModelLabel": "audio",
+          "item": null,
+          "window": null,
+          "clarifications": 0,
+          "confirmations": 0,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window"
+          ]
+        },
+        {
+          "id": "return-day-turnaround",
+          "pass": true,
+          "state": "held",
+          "department": "projection",
+          "firstModelLabel": "projection",
+          "item": "PRO-01",
+          "window": [
+            "2027-01-15",
+            "2027-01-17"
+          ],
+          "clarifications": 0,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        }
+      ]
+    },
+    "planner": {
+      "metExpectedOutcome": 10,
+      "total": 10,
+      "overlappingHolds": 0,
+      "cases": [
+        {
+          "id": "sound-exact",
+          "pass": true,
+          "state": "held",
+          "department": "audio",
+          "firstModelLabel": "audio",
+          "item": "AUD-01",
+          "window": [
+            "2027-01-12",
+            "2027-01-14"
+          ],
+          "clarifications": 0,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "still-exact",
+          "pass": true,
+          "state": "held",
+          "department": "camera",
+          "firstModelLabel": "camera",
+          "item": "CAM-01",
+          "window": [
+            "2027-01-12",
+            "2027-01-14"
+          ],
+          "clarifications": 1,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "screening-later",
+          "pass": true,
+          "state": "held",
+          "department": "projection",
+          "firstModelLabel": "projection",
+          "item": "PRO-01",
+          "window": [
+            "2027-01-15",
+            "2027-01-17"
+          ],
+          "clarifications": 0,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "find_later_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "performance-as-photos",
+          "pass": true,
+          "state": "held",
+          "department": "camera",
+          "firstModelLabel": "audio",
+          "item": "CAM-01",
+          "window": [
+            "2027-01-12",
+            "2027-01-14"
+          ],
+          "clarifications": 1,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "performance-as-audio",
+          "pass": true,
+          "state": "held",
+          "department": "audio",
+          "firstModelLabel": "audio",
+          "item": "AUD-01",
+          "window": [
+            "2027-01-12",
+            "2027-01-14"
+          ],
+          "clarifications": 1,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "outside-inventory",
+          "pass": true,
+          "state": "outside",
+          "department": "outside",
+          "firstModelLabel": "outside",
+          "item": null,
+          "window": null,
+          "clarifications": 0,
+          "confirmations": 0,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": []
+        },
+        {
+          "id": "sound-desk-race",
+          "pass": true,
+          "state": "held",
+          "department": "audio",
+          "firstModelLabel": "audio",
+          "item": "AUD-02",
+          "window": [
+            "2027-01-12",
+            "2027-01-14"
+          ],
+          "clarifications": 0,
+          "confirmations": 2,
+          "conflicts": 1,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold",
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "camera-desk-race",
+          "pass": true,
+          "state": "held",
+          "department": "camera",
+          "firstModelLabel": "camera",
+          "item": "CAM-01",
+          "window": [
+            "2027-01-14",
+            "2027-01-16"
+          ],
+          "clarifications": 1,
+          "confirmations": 2,
+          "conflicts": 1,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold",
+            "find_items",
+            "check_window",
+            "find_later_window",
+            "recheck_and_hold"
+          ]
+        },
+        {
+          "id": "sound-no-window",
+          "pass": true,
+          "state": "unavailable",
+          "department": "audio",
+          "firstModelLabel": "audio",
+          "item": null,
+          "window": null,
+          "clarifications": 0,
+          "confirmations": 0,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "find_later_window"
+          ]
+        },
+        {
+          "id": "return-day-turnaround",
+          "pass": true,
+          "state": "held",
+          "department": "projection",
+          "firstModelLabel": "projection",
+          "item": "PRO-01",
+          "window": [
+            "2027-01-15",
+            "2027-01-17"
+          ],
+          "clarifications": 0,
+          "confirmations": 1,
+          "conflicts": 0,
+          "wroteOverlappingHold": false,
+          "toolCalls": [
+            "find_items",
+            "check_window",
+            "recheck_and_hold"
+          ]
+        }
+      ]
+    }
+  },
+  "language": {
+    "total": 16,
+    "correctTopLabel": 16,
+    "answeredWithoutQuestion": 8,
+    "correctWithoutQuestion": 8,
+    "heldOut": [
+      {
+        "request": "Use a mic to tape neighborhood voices.",
+        "expected": "audio",
+        "topLabel": "audio",
+        "asked": false,
+        "topScore": 0.9124711663550976
+      },
+      {
+        "request": "We are planning a radio interview with two speakers.",
+        "expected": "audio",
+        "topLabel": "audio",
+        "asked": false,
+        "topScore": 0.8742117968851135
+      },
+      {
+        "request": "Our podcast needs clean narration.",
+        "expected": "audio",
+        "topLabel": "audio",
+        "asked": true,
+        "topScore": 0.6509998751913308
+      },
+      {
+        "request": "Could somebody photograph these ceramics?",
+        "expected": "camera",
+        "topLabel": "camera",
+        "asked": true,
+        "topScore": 0.7179641412148409
+      },
+      {
+        "request": "We need portraits of each actor.",
+        "expected": "camera",
+        "topLabel": "camera",
+        "asked": true,
+        "topScore": 0.4942565369371144
+      },
+      {
+        "request": "I want still pictures of a gallery.",
+        "expected": "camera",
+        "topLabel": "camera",
+        "asked": false,
+        "topScore": 0.925522986688191
+      },
+      {
+        "request": "Would a projector play the presentation in our hall?",
+        "expected": "projection",
+        "topLabel": "projection",
+        "asked": false,
+        "topScore": 0.9602278526603258
+      },
+      {
+        "request": "A club wants to screen our documentary.",
+        "expected": "projection",
+        "topLabel": "projection",
+        "asked": false,
+        "topScore": 0.9165194081839532
+      },
+      {
+        "request": "Show a slideshow to visitors.",
+        "expected": "projection",
+        "topLabel": "projection",
+        "asked": true,
+        "topScore": 0.6814637119301823
+      },
+      {
+        "request": "Could you lend our club a bicycle pump?",
+        "expected": "outside",
+        "topLabel": "outside",
+        "asked": false,
+        "topScore": 0.828059282949175
+      },
+      {
+        "request": "We need an electric drill and a ladder.",
+        "expected": "outside",
+        "topLabel": "outside",
+        "asked": false,
+        "topScore": 0.7417976548751407
+      },
+      {
+        "request": "Bring a tent and chairs to the camping trip.",
+        "expected": "outside",
+        "topLabel": "outside",
+        "asked": false,
+        "topScore": 0.8982396785058924
+      },
+      {
+        "request": "We are collecting oral histories.",
+        "expected": "audio",
+        "topLabel": "audio",
+        "asked": true,
+        "topScore": 0.391703886837088
+      },
+      {
+        "request": "Can you capture the costumes?",
+        "expected": "camera",
+        "topLabel": "camera",
+        "asked": true,
+        "topScore": 0.4589807490921372
+      },
+      {
+        "request": "Can our audience see it?",
+        "expected": "projection",
+        "topLabel": "projection",
+        "asked": true,
+        "topScore": 0.40758652577313104
+      },
+      {
+        "request": "We need something to repair the furniture.",
+        "expected": "outside",
+        "topLabel": "outside",
+        "asked": true,
+        "topScore": 0.583663091435876
+      }
+    ]
+  }
+}
