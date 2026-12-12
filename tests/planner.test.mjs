@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {items,initialLoans,sampleWindow,examples} from '../inventory.mjs';
 import {fit,model} from '../model.mjs';
-import {answerPlan,confirmPlan,conflicts,dates,releasePlan,startPlan} from '../planner.mjs';
+import {answerPlan,confirmPlan,conflicts,dates,matchesRequest,releasePlan,startPlan} from '../planner.mjs';
 import {evaluate} from '../evaluate.mjs';
 const desk=()=>({items:structuredClone(items),loans:structuredClone(initialLoans)});
 const input=request=>({request,...sampleWindow});
@@ -28,6 +28,26 @@ test('a question precedes any stock operation and its explicit answer is binding
   const d=desk(),p=startPlan(d,examples[0],'a');assert.equal(p.state,'clarify');assert.deepEqual(p.events.map(x=>x.kind),['model']);
   const q=answerPlan(p,'camera',d);assert.equal(q.proposal.itemId,'CAM-01');assert.equal(p.state,'clarify');assert.throws(()=>answerPlan(p,'invented',d));assert.equal(confirmPlan(p,d).loan,undefined);
 });
+test('an edited form cannot authorize an earlier proposal, including a shifted window',()=>{
+  const request=examples[1];
+  const plan=startPlan(desk(),request,'edit');
+  assert.equal(matchesRequest(plan,request),true);
+  assert.equal(matchesRequest(plan,{...request,request:'  '+request.request+' '}),true);
+  for(const edit of [{request:'Another item'},{start:'2027-01-11'},{end:'2027-01-19'},plan.proposal])
+    assert.equal(matchesRequest(plan,{...request,...edit}),false);
+});
+
+test('a catalog substitution under the same ID requires a new confirmation',()=>{
+  const d=desk(),plan=startPlan(d,examples[2],'swap');
+  const item=d.items.find(row=>row.id===plan.proposal.itemId);
+  item.detail='A replacement kit with a different lens';
+  const retry=confirmPlan(plan,d);
+  assert.equal(retry.loan,undefined);
+  assert.equal(retry.plan.state,'proposal');
+  assert.equal(retry.plan.proposal.detail,item.detail);
+  assert.equal(confirmPlan(retry.plan,d).loan.itemId,item.id);
+});
+
 test('later options preserve duration and require another person action',()=>{
   const d=desk(),p=startPlan(d,examples[1],'late');
   assert.deepEqual([p.state,p.proposal.start,p.proposal.end,p.proposal.offset],['proposal','2027-01-15','2027-01-17',3]);assert.equal(d.loans.length,4);

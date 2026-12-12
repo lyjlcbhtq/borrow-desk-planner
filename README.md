@@ -62,7 +62,7 @@ The baseline missed the later screening, the performance request intended for st
 
 Across 16 separately authored English paraphrases excluded from training, the model's top label matched the intended label in 16 cases. It cleared both confidence thresholds in eight and asked for clarification on eight. These small, authored scenarios exercise specific behaviors. Field performance and multilingual requests remain unmeasured.
 
-Eleven logic tests cover fitting, abstention, date validation, half-open overlap, bounded recovery and idempotent state transitions. An additional run in two Chrome tabs sent competing confirmations for AUD-01. One tab held it, the other proposed AUD-02, and retries wrote no duplicate. The 390-pixel mobile run also completed a hold. The optional browser test needs Python, Playwright and Chrome. [Browser results](./evidence/browser-qa.json) · [Browser checks](./tests/browser_qa.py)
+The logic tests cover fitting, abstention, date validation, half-open overlap, edited requests, catalog substitutions, bounded recovery and idempotent state transitions. An additional run in two Chrome tabs sent competing confirmations for AUD-01. One tab held it, the other proposed AUD-02, and retries wrote no duplicate. The 390-pixel mobile run also completed a hold. The optional browser test needs Python, Playwright and Chrome. [Browser results](./evidence/browser-qa.json) · [Browser checks](./tests/browser_qa.py)
 
 ~~~sh
 python -m pip install playwright

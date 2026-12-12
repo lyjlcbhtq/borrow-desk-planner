@@ -77,6 +77,11 @@ export function startPlan(desk, input, id, strategy='planner') {
   return plan;
 }
 
+export function matchesRequest(plan, input) {
+  return typeof input.request === 'string' && input.request.trim() === plan.request &&
+    input.start === plan.requested.start && input.end === plan.requested.end;
+}
+
 export function answerPlan(previous, choice, desk) {
   if (previous.state!=='clarify') return previous;
   if (!Object.hasOwn(departments,choice)) throw new Error('Choose one of the listed outcomes.');
@@ -94,7 +99,8 @@ export function confirmPlan(previous,desk) {
   const p=plan.proposal;
   plan.revision++;
   const item=desk.items.find(i=>i.id===p.itemId && i.department===plan.department);
-  if (!item || conflicts(desk.loans,p.itemId,p.start,p.end)) {
+  if (!item || item.name !== p.name || item.detail !== p.detail ||
+      conflicts(desk.loans,p.itemId,p.start,p.end)) {
     plan.proposal=null;plan.conflicts++;
     event(plan,'tool','recheck_and_hold',p.itemId+' changed before the hold could be written.');
     if (plan.strategy==='one-shot' || plan.conflicts>=3) {
@@ -114,7 +120,7 @@ export function confirmPlan(previous,desk) {
 export function releasePlan(previous) {
   if(previous.state!=='held') return previous;
   const plan=structuredClone(previous);plan.revision++;plan.state='released';
-  plan.message='The hold was released. The item can be borrowed again for that window.';
+  plan.message='This hold was released. Start a new request to check current availability.';
   event(plan,'tool','release_hold','Released '+plan.proposal.itemId+' from this request.');
   return plan;
 }

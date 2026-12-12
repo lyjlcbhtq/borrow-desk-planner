@@ -1,4 +1,5 @@
 import {examples,sampleWindow} from './inventory.mjs';
+import {matchesRequest} from './planner.mjs';
 import {departments,model} from './model.mjs';
 import {openDesk,inventory,create,change,getPlan,recordDeskLoan,releaseDeskLoan} from './store.mjs';
 
@@ -13,8 +14,8 @@ const stageNames={
   clarify:['Clarification needed','Which outcome do you need?',1],
   proposal:['Available to review','Review the proposed loan',2],
   held:['Hold recorded','Your equipment is on hold',3],
-  released:['Hold released','The item is back on the shelf',3],
-  unavailable:['No available window','This shelf is fully booked',2],
+  released:['Hold released','This reservation has ended',3],
+  unavailable:['No available window','No match for this loan window',2],
   outside:['Outside the catalog','This desk cannot supply that item',1],
   changed:['Availability changed','Please start a new request',2]
 };
@@ -29,7 +30,24 @@ function button(label,callback,primary=false){
 }
 function remember(id){try{sessionStorage.setItem(planKey,id);}catch{/* The durable hold still lives in IndexedDB. */}}
 function remembered(){try{return sessionStorage.getItem(planKey);}catch{return null;}}
+function checkDraft(){
+  if (!plan) return;
+  const changed = !matchesRequest(plan,formInput());
+  if (changed !== el('execution').hidden) showPlan();
+}
 function showPlan(){
+  const changed = !matchesRequest(plan,formInput());
+  el('execution').hidden = changed;
+  if (changed) {
+    el('state-label').textContent='Request changed';
+    el('outcome').textContent='Check the updated request';
+    el('detail').textContent='Choose Start request to check the new details. Existing holds are still listed in Desk calendar.';
+    el('revision').textContent='';
+    for(let i=1;i<=3;i++)el('stage'+i).removeAttribute('aria-current');
+    el('proposal').replaceChildren();
+    el('choices').replaceChildren();
+    return;
+  }
   const s=stageNames[plan.state];
   el('state-label').textContent=plan.conflicts && plan.state==='proposal'?'Conflict recovered':s[0];
   el('outcome').textContent=plan.conflicts && plan.state==='proposal'?'Review the replacement':s[1];
@@ -78,15 +96,16 @@ async function work(fn){
   finally{formBusy=false;updateDisabled();}
 }
 function transition(action,choice){return work(async()=>{
-  plan=await change(db,{id:plan.id,revision:plan.revision,action,choice});await refreshCalendar();showPlan();broadcast();
+  if(!matchesRequest(plan,formInput())){showPlan();return;}
+  plan=await change(db,{id:plan.id,revision:plan.revision,action,choice});showPlan();broadcast();await refreshCalendar();
 });}
 el('request-form').addEventListener('submit',e=>{e.preventDefault();void work(async()=>{
-  plan=await create(db,formInput());remember(plan.id);await refreshCalendar();showPlan();el('desk-status').textContent='';
+  plan=await create(db,formInput());remember(plan.id);showPlan();el('desk-status').textContent='';await refreshCalendar();
 });});
 for(const example of examples){const option=node('option',example.title);option.value=example.id;el('example').append(option);}
 const custom=node('option','Custom request');custom.value='custom';el('example').append(custom);
-el('example').addEventListener('change',()=>{const x=examples.find(e=>e.id===el('example').value);if(x)fillRequest(x);});
-for(const id of ['request','start','end'])el(id).addEventListener('input',()=>{el('example').value='custom';});
+el('example').addEventListener('change',()=>{const x=examples.find(e=>e.id===el('example').value);if(x)fillRequest(x);checkDraft();});
+for(const id of ['request','start','end'])el(id).addEventListener('input',()=>{el('example').value='custom';checkDraft();});
 el('desk-form').addEventListener('submit',e=>{e.preventDefault();void work(async()=>{
   const loan=await recordDeskLoan(db,{itemId:el('desk-item').value,start:el('desk-start').value,end:el('desk-end').value});
   el('desk-status').textContent='Recorded a separate desk loan for '+loan.itemId+'.';await refreshCalendar();broadcast();
